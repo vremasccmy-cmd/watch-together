@@ -1,0 +1,458 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #101010;
+    --panel: #191919;
+    --panel-light: #222222;
+    --text: #f2f2f2;
+    --muted: #858585;
+    --border: #303030;
+    --accent: #d7d7d7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+.app {
+    max-width: 1440px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 0 55px;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #888;
+}
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.status-dot, .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #777;
+}
+
+.status-dot.connected, .live-dot {
+    background: #b7d8b7;
+    box-shadow: 0 0 10px #b7d8b744;
+}
+
+.main {
+    flex: 1;
+}
+
+.welcome {
+    min-height: 680px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.welcome-content {
+    margin-top: -30px;
+}
+
+.eyebrow {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(48px, 7vw, 82px);
+    line-height: 1.04;
+    letter-spacing: -5px;
+    margin-bottom: 25px;
+}
+
+.welcome-content > p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.room-form {
+    margin: 40px auto 20px;
+    display: flex;
+    gap: 10px;
+    max-width: 490px;
+}
+
+.room-form input,
+.source-card input {
+    min-width: 0;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: white;
+    outline: none;
+    padding: 16px;
+    border-radius: 5px;
+}
+
+.room-form input {
+    flex: 1;
+}
+
+input:focus {
+    border-color: #777;
+}
+
+.room-form button,
+.source-card > button {
+    background: var(--text);
+    color: #111;
+    border: none;
+    border-radius: 5px;
+    padding: 0 22px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.or {
+    color: #666;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin: 25px;
+}
+
+.create-room {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: #ddd;
+    padding: 14px 25px;
+}
+
+.watch-section {
+    padding: 55px 0 40px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.room-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.room-header h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 30px;
+}
+
+.room-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.participants {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.participant-icon {
+    color: #b7d8b7;
+    margin-right: 7px;
+}
+
+.secondary-button {
+    padding: 11px 18px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: white;
+    border-radius: 5px;
+}
+
+.player-container {
+    background: #000;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.video-wrapper {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    position: relative;
+    background: #050505;
+}
+
+.video-wrapper video,
+#youtubeWrapper,
+#youtube-player {
+    width: 100%;
+    height: 100%;
+}
+
+.video-wrapper video {
+    display: block;
+    object-fit: contain;
+}
+
+#youtubeWrapper {
+    position: absolute;
+    inset: 0;
+}
+
+.empty-player {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.play-symbol {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #444;
+    border-radius: 50%;
+    margin-bottom: 22px;
+    color: #aaa;
+}
+
+.empty-player h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    margin-bottom: 9px;
+}
+
+.empty-player p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.player-footer {
+    min-height: 52px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    background: #171717;
+}
+
+.now-playing {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #bbb;
+}
+
+.sync-label {
+    color: #999;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.source-panel {
+    margin-top: 45px;
+}
+
+.panel-heading {
+    margin-bottom: 20px;
+}
+
+.panel-heading h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+}
+
+.source-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.source-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 27px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.source-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    background: var(--panel-light);
+    color: #ddd;
+}
+
+.youtube-icon {
+    color: #eee;
+}
+
+.source-card h4 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.source-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+.source-card input {
+    width: 100%;
+    margin-bottom: 10px;
+    font-size: 12px;
+}
+
+.source-card > button {
+    width: 100%;
+    min-height: 42px;
+}
+
+.upload-button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: 1px dashed #555;
+    border-radius: 5px;
+    text-align: center;
+    color: #ddd;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.upload-button:hover {
+    background: var(--panel-light);
+}
+
+.upload-progress {
+    color: #aaa;
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+.bottom-actions {
+    margin-top: 30px;
+}
+
+.text-button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer {
+    padding: 25px 0;
+    border-top: 1px solid var(--border);
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #777;
+}
+
+footer span {
+    float: right;
+}
+
+@media (max-width: 700px) {
+    .app {
+        padding: 0 18px;
+    }
+
+    .welcome {
+        min-height: 600px;
+    }
+
+    h1 {
+        letter-spacing: -3px;
+    }
+
+    .room-form {
+        flex-direction: column;
+    }
+
+    .room-form input,
+    .room-form button {
+        min-height: 48px;
+    }
+
+    .room-header {
+        align-items: flex-start;
+        gap: 20px;
+        flex-direction: column;
+    }
+
+    .source-options {
+        grid-template-columns: 1fr;
+    }
+
+    .room-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+}

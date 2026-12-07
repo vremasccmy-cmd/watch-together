@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch Together</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <header class="header">
+        <a class="logo" href="/">watch<span>.</span>together</a>
+        <div class="connection">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="connectionStatus">Не подключено</span>
+        </div>
+    </header>
+
+    <main class="main">
+
+        <section class="welcome" id="welcome">
+            <div class="welcome-content">
+                <div class="eyebrow">WATCH TOGETHER</div>
+                <h1>Movies are better<br>when shared.</h1>
+                <p>Смотри фильмы и видео вместе с друзьями,<br>
+                   где бы вы ни находились.</p>
+
+                <div class="room-form">
+                    <input
+                        type="text"
+                        id="roomInput"
+                        placeholder="Название комнаты"
+                        maxlength="40"
+                    >
+                    <button id="joinButton">Войти в комнату ↗</button>
+                </div>
+
+                <div class="or">ИЛИ</div>
+
+                <button class="create-room" id="createButton">
+                    + Создать новую комнату
+                </button>
+            </div>
+        </section>
+
+        <section class="watch-section hidden" id="watchSection">
+
+            <div class="room-header">
+                <div>
+                    <div class="eyebrow">YOUR WATCH ROOM</div>
+                    <h2 id="roomName">Комната</h2>
+                </div>
+
+                <div class="room-actions">
+                    <div class="participants">
+                        <span class="participant-icon">●</span>
+                        <span id="participantCount">1 участник</span>
+                    </div>
+                    <button class="secondary-button" id="copyInvite">
+                        ↗ Пригласить
+                    </button>
+                </div>
+            </div>
+
+            <div class="player-container">
+
+                <div class="video-wrapper">
+
+                    <video
+                        id="videoPlayer"
+                        controls
+                        playsinline
+                        preload="metadata"
+                        class="hidden"
+                    ></video>
+
+                    <div id="youtubeWrapper" class="hidden">
+                        <div id="youtube-player"></div>
+                    </div>
+
+                    <div id="emptyPlayer" class="empty-player">
+                        <div class="play-symbol">▶</div>
+                        <h3>Что будем смотреть?</h3>
+                        <p>Выбери видео, чтобы начать совместный просмотр</p>
+                    </div>
+
+                </div>
+
+                <div class="player-footer">
+                    <div class="now-playing">
+                        <span class="live-dot"></span>
+                        <span id="playingTitle">Ожидание видео</span>
+                    </div>
+                    <span class="sync-label" id="syncLabel">SYNC READY</span>
+                </div>
+
+            </div>
+
+            <div class="source-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <div class="eyebrow">MEDIA SOURCE</div>
+                        <h3>Выбери видео</h3>
+                    </div>
+                </div>
+
+                <div class="source-options">
+
+                    <div class="source-card">
+                        <div class="source-icon youtube-icon">▶</div>
+                        <h4>YouTube</h4>
+                        <p>Смотри видео с YouTube</p>
+
+                        <input
+                            type="text"
+                            id="youtubeInput"
+                            placeholder="Вставь ссылку YouTube"
+                        >
+
+                        <button id="youtubeButton">
+                            Загрузить видео ↗
+                        </button>
+                    </div>
+
+                    <div class="source-card">
+                        <div class="source-icon file-icon">↑</div>
+                        <h4>MP4 Video</h4>
+                        <p>Загрузи видео со своего компьютера</p>
+
+                        <label class="upload-button" for="videoUpload">
+                            Выбрать MP4 файл ↑
+                        </label>
+
+                        <input
+                            type="file"
+                            id="videoUpload"
+                            accept="video/mp4,.mp4"
+                            hidden
+                        >
+
+                        <div class="upload-progress hidden" id="uploadProgress">
+                            Загрузка видео...
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="bottom-actions">
+                <button class="text-button" id="leaveButton">
+                    ← Покинуть комнату
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        WATCH TOGETHER <span>© 2026</span>
+    </footer>
+
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
